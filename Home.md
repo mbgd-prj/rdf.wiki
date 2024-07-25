@@ -16,8 +16,6 @@ $ for i in *.dclst; do cat $i | dclst2ttl -r 2020-01 -t ${i/.dclst/} > ../ttl/${
 $ echo 'select * from genome' | mysql -umbgd_readonly -pmbgd_login mbgd_work > genome
 $ echo 'select * from assemblies' | mysql -umbgd_readonly -pmbgd_login mbgd_work > assemblies
 $ echo 'select * from chromosome' | mysql -umbgd_readonly -pmbgd_login mbgd_work > chromosome
-$ echo 'select * from pangenomes' | mysql -umbgd_readonly -pmbgd_login mbgd_work > pangenomes
-$ echo 'select * from genome2taxhigher' | mysql -umbgd_readonly -pmbgd_login mbgd_work > genome2taxhigher
 $ echo 'select * from gene' | mysql -umbgd_readonly -pmbgd_login mbgd_work > gene
 ```
 
