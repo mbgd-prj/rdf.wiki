@@ -4,7 +4,6 @@
 * RDF中にバージョン番号を含める必要がある場合は、`-r`オプションとして与える。
 
 ### dclstファイルのRDF化
-dclstファイルのあるディレクトリに移動し、`bin/dclst2ttl`を実行する。
 ```
 $ ls
 default.dclst
