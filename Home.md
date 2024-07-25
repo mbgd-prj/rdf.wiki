@@ -12,15 +12,20 @@ $ for i in *.dclst; do cat $i | dclst2ttl -r 2020-01 -t ${i/.dclst/} > ../ttl/${
 ```
 
 ### MySQLのデータのRDF化
+MySQLのデータを
 ```
 $ echo 'select * from genome' | mysql -umbgd_readonly -pmbgd_login mbgd_work > genome
 $ echo 'select * from assemblies' | mysql -umbgd_readonly -pmbgd_login mbgd_work > assemblies
+$ echo 'select * from pangenomes' | mysql -umbgd_readonly -pmbgd_login mbgd_work > pangenomes
+$ echo 'select * from genome2taxhigher' | mysql -umbgd_readonly -pmbgd_login mbgd_work > genome2taxhigher
 $ echo 'select * from chromosome' | mysql -umbgd_readonly -pmbgd_login mbgd_work > chromosome
 $ echo 'select * from gene' | mysql -umbgd_readonly -pmbgd_login mbgd_work > gene
 ```
 
 ```
 $ cat genome | genome2ttl.organism -r 2020-01 -a assemblies > organism.ttl &
+$ cat pangenomes | pangenomes2ttl > pangenomes.ttl
+$ cat genome2taxhigher | genome2taxhigher > genome2taxhigher.ttl
 $ cat chromosome | chr2ttl.nucseq -r 2020-01 > chromosome.ttl
 $ cat gene | gene2ttl -r 2020-01 -d gene.d -g genome 2> gene.err &
 ```
