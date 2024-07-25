@@ -11,7 +11,7 @@ tax1041.dclst
 $ for i in *.dclst; do cat $i | dclst2ttl -r 2020-01 -t ${i/.dclst/} > ../ttl/${i/dclst/ttl} ; done
 ```
 
-### MySQL dump
+### MySQLのデータのRDF化
 ```
 $ echo 'select * from genome' | mysql -umbgd_readonly -pmbgd_login mbgd_work > genome
 $ echo 'select * from assemblies' | mysql -umbgd_readonly -pmbgd_login mbgd_work > assemblies
