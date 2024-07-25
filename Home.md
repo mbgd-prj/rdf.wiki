@@ -19,12 +19,12 @@ $ for i in *.dclst; do cat $i | dclst2ttl -r 2020-01 -t ${i/.dclst/} > ../ttl/${
 ### MySQLのデータのRDF化
 MySQLのデータをテーブルとして吐き出す。
 ```
-$ echo 'select * from genome' | mysql -umbgd_readonly -pmbgd_login mbgd_work > genome
-$ echo 'select * from assemblies' | mysql -umbgd_readonly -pmbgd_login mbgd_work > assemblies
-$ echo 'select * from pangenomes' | mysql -umbgd_readonly -pmbgd_login mbgd_work > pangenomes
-$ echo 'select * from genome2taxhigher' | mysql -umbgd_readonly -pmbgd_login mbgd_work > genome2taxhigher
-$ echo 'select * from chromosome' | mysql -umbgd_readonly -pmbgd_login mbgd_work > chromosome
-$ echo 'select * from gene' | mysql -umbgd_readonly -pmbgd_login mbgd_work > gene
+$ echo 'select * from genome' | mysql mbgd_work > genome
+$ echo 'select * from assemblies' | mysql mbgd_work > assemblies
+$ echo 'select * from pangenomes' | mysql mbgd_work > pangenomes
+$ echo 'select * from genome2taxhigher' | mysql mbgd_work > genome2taxhigher
+$ echo 'select * from chromosome' | mysql mbgd_work > chromosome
+$ echo 'select * from gene' | mysql mbgd_work > gene
 ```
 スクリプトを使ってRDF(`.ttl`)にする。
 ```
