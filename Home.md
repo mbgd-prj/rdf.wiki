@@ -1,6 +1,6 @@
 ## RDF化
+MBGD更新によって生成されたデータに対してスクリプトを走らせ、RDF(`.ttl`)を生成する。
 * `mbgd-prj/rdf/bin/` 以下のるPerlスクリプトを用いる。
-* MBGD更新によって生成されたデータに対してスクリプトを走らせ、RDF(`.ttl`)を生成する。
 * RDF中にバージョン番号を含める必要がある場合は、`-r`オプションとして与える。
 
 ### オーソロググループのRDF化
@@ -17,7 +17,7 @@ $ for i in *.dclst; do cat $i | dclst2ttl -r 2020-01 -t ${i/.dclst/} > ../ttl/${
 ```
 
 ### MySQLのデータのRDF化
-MySQLのデータをテーブルとして吐き出す。
+MySQLのデータをテーブルとして吐き出したものに対して、スクリプトを走らせRDF(`.ttl`)を生成する。
 ```
 $ echo 'select * from genome' | mysql mbgd_work > genome
 $ echo 'select * from assemblies' | mysql mbgd_work > assemblies
@@ -26,7 +26,6 @@ $ echo 'select * from genome2taxhigher' | mysql mbgd_work > genome2taxhigher
 $ echo 'select * from chromosome' | mysql mbgd_work > chromosome
 $ echo 'select * from gene' | mysql mbgd_work > gene
 ```
-スクリプトを使ってRDF(`.ttl`)にする。
 ```
 $ cat genome | genome2ttl.organism -r 2020-01 -a assemblies > organism.ttl &
 $ cat pangenomes | pangenomes2ttl > pangenomes.ttl
