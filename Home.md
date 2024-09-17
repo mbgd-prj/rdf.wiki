@@ -33,3 +33,9 @@ $ cat genome2taxhigher | genome2taxhigher > genome2taxhigher.ttl
 $ cat chromosome | chr2ttl.nucseq -r 2020-01 > chromosome.ttl
 $ cat gene | gene2ttl -r 2020-01 -d gene.d -g genome 2> gene.err &
 ```
+
+### TaxonomyのRDFについて
+DDBJから取得する。
+```
+$ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
+```
