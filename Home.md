@@ -40,4 +40,4 @@ DDBJから取得する。日次更新されている。
 ```
 $ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
 ```
-これを、グラフ名  http://ddbj.nig.ac.jp/ontologies/taxonomy/ としてロードした。
+これを、グラフ名  http://ddbj.nig.ac.jp/ontologies/taxonomy/ としてロードする。
