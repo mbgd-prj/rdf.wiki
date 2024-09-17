@@ -36,7 +36,7 @@ $ cat gene | gene2ttl -r 2020-01 -d gene.d -g genome 2> gene.err &
 
 ## 関連するRDF
 ### TaxonomyのRDF
-DDBJにて日々更新されている。
+DDBJから取得する。日次更新されている。
 ```
 $ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
 ```
