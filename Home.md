@@ -34,8 +34,9 @@ $ cat chromosome | chr2ttl.nucseq -r 2020-01 > chromosome.ttl
 $ cat gene | gene2ttl -r 2020-01 -d gene.d -g genome 2> gene.err &
 ```
 
-### Taxonomy RDF
-DDBJから取得する。
+## 関連するRDF
+### TaxonomyのRDF
+DDBJにて日々更新されている。
 ```
 $ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
 ```
