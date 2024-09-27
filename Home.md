@@ -48,7 +48,7 @@ $ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
 
 を作って補うことにした。
 
-* また、MBGDのゲノムからTaxonへの直リンクを下記のクエリで生成する。`mbgd:inTaxon`を述語として `<genome> mbgd:inTaxon <taxon> .` とすれば、トリプルが得られる。
+* また、MBGDのゲノムからTaxonへの直リンクを下記のクエリで生成する。結果はゲノムとTaxonの対応であるが、`mbgd:inTaxon`を述語として `<genome> mbgd:inTaxon <taxon> .` という形に変換すれば、トリプルになる。
 ```
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX taxid: <http://identifiers.org/taxonomy/>
