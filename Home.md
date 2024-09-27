@@ -41,3 +41,9 @@ DDBJから取得する。日次更新されている。
 $ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
 ```
 これを、グラフ名  http://ddbj.nig.ac.jp/ontologies/taxonomy/ としてロードする。
+
+上記の `taxonomy.ttl` には、`Species`や`Genus`などのランクがrootからのどれくらいの深さにあるか、という定義がないので
+
+* [taxon_rank_depth.ttl](https://github.com/mbgd-prj/rdf/blob/master/ttl/taxon_rank_depth.ttl)
+
+を作って補うことにした。
