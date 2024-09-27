@@ -36,14 +36,31 @@ $ cat gene | gene2ttl -r 2020-01 -d gene.d -g genome 2> gene.err &
 
 ## 関連するRDF
 ### TaxonomyのRDF
-DDBJから取得する。日次更新されている。
+* DDBJから取得する。日次更新されている。
 ```
 $ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
 ```
 これを、グラフ名  http://ddbj.nig.ac.jp/ontologies/taxonomy/ としてロードする。
 
-上記の `taxonomy.ttl` には、`Species`や`Genus`などのランクがrootからのどれくらいの深さにあるか、という定義がないので
+* 上記の `taxonomy.ttl` には、`Species`や`Genus`などのランクがrootからのどれくらいの深さにあるか、という定義がないので
 
-* [taxon_rank_depth.ttl](https://github.com/mbgd-prj/rdf/blob/master/ttl/taxon_rank_depth.ttl)
+  * [taxon_rank_depth.ttl](https://github.com/mbgd-prj/rdf/blob/master/ttl/taxon_rank_depth.ttl)
 
 を作って補うことにした。
+
+* organism_in_taxon.ttl を、下記のクエリで organisum_in_taxon.ttl という名前で作成する：
+```
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX taxid: <http://identifiers.org/taxonomy/>
+PREFIX taxon: <http://ddbj.nig.ac.jp/ontologies/taxonomy/>
+PREFIX mbgd: <http://purl.jp/bio/11/mbgd#>
+SELECT ?genome ?taxon
+WHERE {
+  ?genome a mbgd:CompleteGenome ;
+      mbgd:taxon ?taxid .
+  ?taxid_new taxon:merged* ?taxid ;
+      rdfs:subClassOf* ?taxon .
+  FILTER (?taxon != taxid:1) # Omit the top level "root"
+}
+```
+* http://mbgd.genome.ad.jp/rdf/resource/organism_in_taxon グラフでロード
