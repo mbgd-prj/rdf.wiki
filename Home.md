@@ -48,7 +48,7 @@ $ curl -LOR https://ddbj.nig.ac.jp/ontologies/taxonomy.ttl
 
 を作って補うことにした。
 
-* organism_in_taxon.ttl を、下記のクエリで organisum_in_taxon.ttl という名前で作成する：
+* また、MBGDのゲノムからTaxonへの直リンクを下記のクエリで生成する。`mbgd:inTaxon`を述語として `<genome> mbgd:inTaxon <taxon> .` とすれば、トリプルが得られる。
 ```
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX taxid: <http://identifiers.org/taxonomy/>
@@ -63,4 +63,5 @@ WHERE {
   FILTER (?taxon != taxid:1) # Omit the top level "root"
 }
 ```
-* http://mbgd.genome.ad.jp/rdf/resource/organism_in_taxon グラフでロード
+これをorganisum_in_taxon.ttl という名前で保存し、
+グラフ名 http://mbgd.genome.ad.jp/rdf/resource/organism_in_taxon としてロードする。
