@@ -63,5 +63,5 @@ WHERE {
   FILTER (?taxon != taxid:1) # Omit the top level "root"
 }
 ```
-これをorganisum_in_taxon.ttl という名前で保存し、
+これを　`organisum_in_taxon.ttl` という名前で保存し、
 グラフ名 http://mbgd.genome.ad.jp/rdf/resource/organism_in_taxon としてロードする。
